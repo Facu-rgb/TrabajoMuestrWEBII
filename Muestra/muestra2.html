@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Lista de Mascotas Tecnológicas Futurista</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto+Mono&display=swap');
+
+		:root {
+			--bg-color: #0d1117;
+			--card-bg: #161b22;
+			--neon-blue: #00ffff;
+			--neon-pink: #ff00f7;
+			--neon-purple: #9b59b6;
+			--neon-green: #39ff14;
+			--text-light: #cfd8dc;
+			--accent: #7fdbff;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			background: linear-gradient(135deg, #05080a, #0d1117 70%);
+			color: var(--text-light);
+			font-family: 'Roboto Mono', monospace;
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 2rem 1rem 3rem;
+		}
+
+		h1 {
+			font-family: 'Orbitron', sans-serif;
+			font-size: 2.8rem;
+			color: var(--neon-pink);
+			text-shadow: 0 0 10px var(--neon-pink);
+			margin-bottom: 1rem;
+			text-align: center;
+		}
+
+		#searchInput {
+			width: 100%;
+			max-width: 480px;
+			background: transparent;
+			border: 2px solid var(--neon-blue);
+			border-radius: 30px;
+			padding: 0.8rem 1.5rem;
+			font-size: 1.1rem;
+			color: var(--text-light);
+			margin-bottom: 2rem;
+			box-shadow: inset 0 0 8px var(--neon-blue);
+			transition: 0.3s;
+		}
+
+		#searchInput:focus {
+			border-color: var(--neon-pink);
+			box-shadow: inset 0 0 12px var(--neon-pink), 0 0 15px var(--neon-pink);
+			outline: none;
+		}
+
+		#cards {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 1.6rem;
+			width: 100%;
+			max-width: 1200px;
+		}
+
+		.card {
+			background: var(--card-bg);
+			border-radius: 18px;
+			box-shadow: 0 0 8px var(--neon-blue);
+			cursor: pointer;
+			padding: 1.2rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			transition: 0.25s ease;
+			min-height: 220px;
+		}
+
+		.card:hover {
+			border: 2px solid var(--neon-pink);
+			transform: scale(1.06);
+			box-shadow: 0 0 16px var(--neon-pink);
+		}
+
+		.card img {
+			width: 100px;
+			height: 100px;
+			border-radius: 50%;
+			border: 3px solid var(--neon-green);
+			box-shadow: 0 0 15px var(--neon-green);
+			object-fit: cover;
+			margin-bottom: 1rem;
+		}
+
+		.card h3 {
+			font-family: 'Orbitron', sans-serif;
+			font-size: 1.3rem;
+			color: var(--neon-pink);
+			margin: 0.3rem 0;
+			text-align: center;
+		}
+
+		.card p {
+			color: var(--neon-blue);
+			margin: 0;
+			text-align: center;
+		}
+
+		#detail {
+			display: none;
+			max-width: 800px;
+			width: 90%;
+			background: linear-gradient(135deg, #0f1620, #1f2233);
+			border-radius: 24px;
+			padding: 2rem 2.5rem;
+			box-shadow: 0 0 20px var(--neon-blue);
+			position: relative;
+			margin-top: 1rem;
+		}
+
+		#detailName {
+			font-family: 'Orbitron', sans-serif;
+			font-size: 2.4rem;
+			color: var(--neon-pink);
+		}
+
+		#detailType {
+			color: var(--neon-blue);
+			font-weight: 600;
+		}
+
+		#detailImg {
+			max-width: 220px;
+			border-radius: 20px;
+			border: 4px solid var(--neon-green);
+			box-shadow: 0 0 20px var(--neon-green);
+			display: block;
+			margin: 1rem auto 2rem;
+		}
+
+		#detailDesc,
+		#extendedDesc,
+		#tools {
+			background: #111820;
+			padding: 1rem 1.3rem;
+			border-radius: 14px;
+			margin-bottom: 1.6rem;
+			box-shadow: inset 0 0 10px #0008, 0 0 8px var(--neon-purple);
+		}
+
+		#backBtn {
+			position: absolute;
+			top: 18px;
+			right: 18px;
+			border: 2px solid var(--neon-pink);
+			background: transparent;
+			color: var(--neon-pink);
+			font-family: 'Orbitron';
+			border-radius: 30px;
+			padding: 0.5rem 1.4rem;
+			cursor: pointer;
+			transition: 0.3s;
+		}
+
+		#backBtn:hover {
+			background: var(--neon-pink);
+			color: #0d1117;
+		}
+
+		#miniGameContainer {
+			margin-top: 1rem;
+			background: #0a1220;
+			border-radius: 18px;
+			padding: 1rem 1.5rem;
+			box-shadow: 0 0 12px var(--neon-blue);
+		}
+
+		#miniGameContainer button {
+			margin-top: 0.3rem;
+			padding: 0.5rem 1rem;
+			font-family: 'Orbitron';
+			background: transparent;
+			border: 2px solid var(--neon-pink);
+			color: var(--neon-pink);
+			border-radius: 12px;
+			cursor: pointer;
+			transition: 0.3s;
+			margin-right: 0.5rem;
+		}
+
+		#miniGameContainer button:hover {
+			background: var(--neon-pink);
+			color: #0d1117;
+		}
+
+		.no-results {
+			text-align: center;
+			grid-column: 1 / -1;
+			color: #777;
+			font-size: 1.2rem;
+			padding: 2rem;
+		}
+
+		.timer-critical {
+			color: #ff3864;
+			animation: pulse 1s infinite;
+		}
+
+		@keyframes pulse {
+			0% {
+				opacity: 1;
+			}
+
+			50% {
+				opacity: 0.5;
+			}
+
+			100% {
+				opacity: 1;
+			}
+		}
+
+		@media (max-width: 1200px) {
+			#cards {
+				grid-template-columns: repeat(3, 1fr);
+			}
+		}
+
+		@media (max-width: 900px) {
+			#cards {
+				grid-template-columns: repeat(2, 1fr);
+			}
+		}
+
+		@media (max-width: 600px) {
+			#detail {
+				padding: 1.5rem;
+			}
+
+			#detailName {
+				font-size: 1.9rem;
+			}
+
+			.card img {
+				width: 80px;
+				height: 80px;
+			}
+
+			h1 {
+				font-size: 2rem;
+			}
+
+			#cards {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<h1>Mascotas Tecnológicas</h1>
+	<input type="search" id="searchInput" placeholder="Buscar mascota o tipo..." />
+	<div id="cards"></div>
+
+	<section id="detail">
+		<button id="backBtn">← Volver</button>
+		<h2 id="detailName"></h2>
+		<img id="detailImg" src="" alt="" />
+		<p id="detailType"></p>
+		<p id="detailDesc"></p>
+		<p id="extendedDesc"></p>
+		<p id="tools"></p>
+		<div id="miniGameContainer"></div>
+	</section>
+
+	<script>
+		const characters = [
+			{
+				name: "🐞 Codebug",
+				type: "Programación",
+				description: "Bicho que ayuda a depurar código.",
+				extendedDescription: "Codebug es una pequeña criatura curiosa que ayuda a encontrar errores en los programas, casi como un detective digital. Imagina que escribes instrucciones para que una computadora haga algo, como sumar dos números, pero por alguna razón da un resultado incorrecto. Ahí es donde aparece Codebug, revisando línea por línea para descubrir en qué parte algo no funciona como se esperaba. Es una tarea clave en la programación, porque incluso el más mínimo error puede hacer que todo falle.",
+				tools: "Codebug usa herramientas como lupas mágicas para examinar programas paso a paso. Con los depuradores, puede detener el tiempo y mirar qué hace cada línea de código. También revisa los registros de errores, que funcionan como diarios secretos del sistema, y se apoya en pruebas unitarias, pequeños exámenes automáticos que alertan cuando algo se rompe.",
+				image: "../assets/Bicho.jpeg", // Cambiado a ruta local
+				question: "¿Qué lenguaje de programación utiliza Codebug para depurar código?",
+				options: ["JavaScript", "Photoshop", "Excel"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐱 Scriptcat",
+				type: "Automatización",
+				description: "Gato que escribe scripts útiles.",
+				extendedDescription: "Scriptcat es un gato rápido e ingenioso que escribe instrucciones para que la computadora realice tareas automáticamente. Por ejemplo, si necesitas cambiar el nombre de cientos de archivos o enviar correos todos los días a una hora específica, Scriptcat se encarga. Estas instrucciones simples y precisas se llaman scripts, y son muy útiles para ahorrar tiempo y evitar errores humanos.",
+				tools: " Scriptcat, ágil y preciso, escribe sus instrucciones en lenguajes como Python o Bash, y las programa con CRON jobs para que se ejecuten solas, como si tuvieran reloj interno. Sus scripts automatizan tareas repetitivas y mantienen todo en orden sin esfuerzo.",
+				image: "../assets/Gatos.jpeg", // Cambiado a ruta local
+				question: "¿Qué shell de comandos utiliza Scriptcat en sistemas Unix/Linux?",
+				options: ["Bash", "Word", "Paint"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐛 Bugster",
+				type: "QA",
+				description: "Insecto que prueba aplicaciones.",
+				extendedDescription: "Bugster es un amigo confiable que revisa cuidadosamente cada parte de un programa para asegurarse de que funcione bien. Es como probar un juego antes de venderlo, buscando errores o fallos que puedan arruinar la experiencia. Bugster prueba muchas situaciones posibles, incluyendo algunas que los usuarios podrían hacer por accidente, para evitar que el programa falle.",
+				tools: "Bugster prueba programas con cuidado usando herramientas como Selenium o Postman, y puede hacerlo manualmente o con robots que imitan a los usuarios. A veces sigue el enfoque de TDD, escribiendo primero las pruebas y luego el código, como si preparara un examen antes de estudiar.",
+				image: "../assets/Cucaracha.jpeg", // Cambiado a ruta local
+				question: "¿Qué framework de testing utiliza Bugster para pruebas automatizadas?",
+				options: ["Selenium", "Instagram", "Twitter"],
+				correctAnswer: 0
+			},
+			{
+				name: "🦊 Algofox",
+				type: "Algoritmos",
+				description: "Zorro que optimiza procesos.",
+				extendedDescription: "Algofox es un zorro astuto que resuelve problemas paso a paso. Imagina que quieres encontrar el camino más corto en un laberinto o la forma más rápida de ordenar una lista de nombres. Eso es un algoritmo: una serie de instrucciones para resolver un problema de forma eficiente. Algofox sabe cómo aplicar la mejor estrategia según el caso.",
+				tools: "Algofox piensa en estructuras como listas, árboles o pilas para organizar mejor la información, y recurre a algoritmos como búsqueda binaria o ordenamiento rápido para resolver problemas con elegancia. Suele trabajar con lenguajes como Python o C++ que lo ayudan a ser rápido y claro.",
+				image: "../assets/Zorro.jpeg", // Cambiado a ruta local
+				question: "¿Qué lenguaje de programación utiliza Algofox para algoritmos de alto rendimiento?",
+				options: ["C++", "PowerPoint", "Word"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐰 Bytebunny",
+				type: "Datos",
+				description: "Conejo que organiza datos.",
+				extendedDescription: "Bytebunny es un conejito veloz que organiza y guarda grandes cantidades de información. Por ejemplo, cuando usas una app de música, cada canción, artista y lista de reproducción está almacenada y organizada. Bytebunny se encarga de que esos datos estén bien guardados y sean fáciles de encontrar cuando los necesitas.",
+				tools: "Bytebunny guarda información en bases de datos como si fueran madrigueras llenas de datos ordenados. Usa SQL para hablar con ellas y formatos como JSON o CSV para mover datos de un lado a otro sin perder detalle.",
+				image: "../assets/Conejo.jpeg", // Cambiado a ruta local
+				question: "¿Qué lenguaje utiliza Bytebunny para consultar bases de datos?",
+				options: ["SQL", "HTML", "CSS"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐶 Cachehound",
+				type: "Sistemas",
+				description: "Perro que acelera procesos.",
+				extendedDescription: "Cachehound es un sabueso que acelera el programa almacenando información importante para no tener que buscarla de nuevo. Imagina que siempre usas la misma app; Cachehound recuerda partes de ella para que cargue más rápido la próxima vez. Es como tener todo preparado para no perder tiempo.",
+				tools: "Cachehound mejora la velocidad guardando partes importantes del programa en la memoria caché, así no tiene que buscarlas otra vez. Usa herramientas como Lighthouse o Chrome Profiler para detectar cuellos de botella y asegurarse de que todo vaya rápido",
+				image: "../assets/Perros.jpeg", // Cambiado a ruta local
+				question: "¿Qué sistema de almacenamiento en caché utiliza Cachehound?",
+				options: ["Redis", "Facebook", "WhatsApp"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐼 Stackpanda",
+				type: "Estructuras",
+				description: "Panda que maneja pilas.",
+				extendedDescription: "Stackpanda es un panda tranquilo que resuelve problemas grandes dividiéndolos en versiones más pequeñas del mismo problema. Es como una caja dentro de otra caja, y otra más. Va abriendo cada una hasta llegar a la más simple y luego las resuelve todas. Esto es lo que hacen los programas con recursión, una técnica elegante pero difícil de entender al principio.",
+				tools: "Stackpanda domina la recursión, una técnica en la que una función se llama a sí misma para resolver problemas grandes en pasos pequeños. Se apoya en la pila de memoria, que guarda el camino recorrido, y trabaja con lenguajes como Java o Python, donde esta técnica brilla.",
+				image: "../assets/Panda.jpeg", // Cambiado a ruta local
+				question: "¿Qué lenguaje orientado a objetos utiliza Stackpanda?",
+				options: ["Java", "Python", "JavaScript"],
+				correctAnswer: 0
+			},
+			{
+				name: "🦀 Netcrab",
+				type: "Redes",
+				description: "Cangrejo que conecta todo.",
+				extendedDescription: "Netcrab es un cangrejo técnico que se asegura de que todos los dispositivos estén conectados correctamente, como un operador de tráfico digital. Su especialidad es mantener redes estables, rápidas y seguras. Ya sea una red doméstica o la infraestructura de una gran empresa, Netcrab está ahí monitoreando el flujo de información, detectando interrupciones y evitando que los datos se pierdan en el océano digital.",
+				tools: "Netcrab trabaja con precisión bajo la superficie digital, usando herramientas como Wireshark para escuchar el tráfico de red en tiempo real. Configura redes con Cisco IOS y mantiene la seguridad usando firewalls y VPNs, evitando que los datos se pierdan en el océano de la información.",
+				image: "../assets/Cangrejo.jpeg", // Cambiado a ruta local
+				question: "¿Qué herramienta utiliza Netcrab para analizar tráfico de red?",
+				options: ["Wireshark", "Photoshop", "Excel"],
+				correctAnswer: 0
+			},
+			{
+				name: "🦉 Encryptowl",
+				type: "Seguridad",
+				description: "Búho que protege información.",
+				extendedDescription: "Encryptowl es un búho sabio que protege la información de amenazas cibernéticas. Se encarga de cifrar datos para que solo personas autorizadas puedan acceder a ellos. Está presente en todo sistema que valore la privacidad y la protección digital, desde bancos hasta servicios de mensajería. Siempre alerta, previene ataques, evita accesos no deseados y fortalece contraseñas como un verdadero guardián digital.",
+				tools: " Encryptowl protege los secretos digitales con sabiduría. Usa algoritmos como AES y RSA para cifrar mensajes que solo los autorizados puedan leer. Con la ayuda de gestores de contraseñas y autenticación en dos pasos, refuerza la seguridad como un verdadero guardián nocturno.",
+				image: "../assets/Buho.jpeg", // Cambiado a ruta local
+				question: "¿Qué algoritmo de cifrado utiliza Encryptowl?",
+				options: ["AES", "MP3", "JPEG"],
+				correctAnswer: 0
+			},
+			{
+				name: "🦄 Uiunicorn",
+				type: "Diseño",
+				description: "Unicornio que crea interfaces.",
+				extendedDescription: "Uiunicorn es un unicornio creativo que transforma ideas en interfaces hermosas y funcionales. Ama combinar la estética con la usabilidad, asegurándose de que los usuarios disfruten cada interacción con una app o sitio web. Sus diseños guían de forma intuitiva, evitando confusiones y mejorando la experiencia digital de cualquier plataforma.",
+				tools: "Uiunicorn da vida a ideas visuales con herramientas como Figma y Adobe, combinando belleza y funcionalidad. Conoce bien los principios de diseño centrado en el usuario, asegurando accesibilidad, claridad y respuestas visuales en cada clic.",
+				image: "../assets/Unicornio.jpeg", // Cambiado a ruta local
+				question: "¿Qué herramienta de diseño utiliza Uiunicorn?",
+				options: ["Figma", "Word", "Calculator"],
+				correctAnswer: 0
+			},
+			{
+				name: "🕊️ Cloudcrane",
+				type: "Cloud",
+				description: "Grulla que vuela en la nube.",
+				extendedDescription: "Cloudcrane es una grulla elegante que vuela por los cielos digitales. Administra recursos en la nube para que las aplicaciones puedan escalar sin problemas. Gracias a ella, empresas y usuarios pueden almacenar, procesar y acceder a información desde cualquier lugar del mundo sin preocuparse por servidores físicos.",
+				tools: "Cloudcrane vuela por las nubes digitales manejando plataformas como AWS y Azure. Organiza recursos usando contenedores y microservicios como Docker y Kubernetes, permitiendo que las aplicaciones crezcan sin esfuerzo desde cualquier lugar del mundo.",
+				image: "../assets/Ciguenia.jpeg", // Cambiado a ruta local
+				question: "¿Qué plataforma cloud utiliza Cloudcrane?",
+				options: ["AWS", "Netflix", "Spotify"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐢 Roboturtle",
+				type: "Robótica",
+				description: "Tortuga que programa robots.",
+				extendedDescription: "Roboturtle es una tortuga ingeniosa que programa robots para realizar tareas automatizadas. Aunque parece lenta, es muy meticulosa y precisa. Crea secuencias de instrucciones para controlar motores, sensores y movimientos, desde simples líneas rectas hasta acciones complejas como esquivar obstáculos o bailar.",
+				tools: "Roboturtle diseña el comportamiento de robots con lenguajes como Python y C++, y controla hardware mediante placas como Arduino o Raspberry Pi. Aunque se mueve con calma, cada paso está cuidadosamente programado para lograr precisión total.",
+				image: "../assets/Tortuga.jpeg", // Cambiado a ruta local
+				question: "¿Qué lenguaje utiliza Roboturtle para programar robots?",
+				options: ["Python", "HTML", "CSS"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐾 Mobilemole",
+				type: "Mobile",
+				description: "Topo que desarrolla apps móviles.",
+				extendedDescription: "Mobilemole es un topo desarrollador que vive en el mundo subterráneo de las aplicaciones móviles. Construye apps para teléfonos inteligentes, con interfaces amigables y rendimiento optimizado. Ya sea para Android o iOS, este topo conoce los túneles de cada sistema operativo y sus mejores prácticas.",
+				tools: "Mobilemole cava túneles en los sistemas móviles con herramientas como Flutter, Kotlin y Swift. Construye aplicaciones que funcionan de forma fluida en Android e iOS, optimizando tanto el diseño como el rendimiento desde abajo.",
+				image: "../assets/Topo.jpeg", // Cambiado a ruta local
+				question: "¿Qué framework utiliza Mobilemole para apps multiplataforma?",
+				options: ["Flutter", "React", "Angular"],
+				correctAnswer: 0
+			},
+			{
+				name: "🦅 Datahawk",
+				type: "Big Data",
+				description: "Halcón que analiza datos.",
+				extendedDescription: "Datahawk es un halcón de mirada aguda que sobrevuela enormes montañas de datos, buscando patrones útiles y valiosos. Gracias a su visión analítica, puede descubrir tendencias, comportamientos y predicciones que otros pasarían por alto. Es crucial en entornos con millones de registros, como redes sociales, bancos o empresas tecnológicas.",
+				tools: "Datahawk analiza montañas de datos con su vista aguda, usando plataformas como Hadoop y Apache Spark para encontrar patrones ocultos. Con Scala, transforma grandes volúmenes de información en decisiones valiosas en tiempo real.",
+				image: "../assets/Aguila.jpeg", // Cambiado a ruta local
+				question: "¿Qué framework utiliza Datahawk para big data?",
+				options: ["Hadoop", "Windows", "Linux"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐒 Aiape",
+				type: "IA",
+				description: "Mono que aprende y piensa.",
+				extendedDescription: "Aiape es un mono curioso con la capacidad de aprender de la experiencia. Crea modelos de inteligencia artificial que permiten a las máquinas reconocer patrones, tomar decisiones y hasta conversar como humanos. Su pasión es hacer que las computadoras piensen, aprendan y evolucionen con los datos.",
+				tools: "Aiape enseña a las máquinas a aprender por sí solas con TensorFlow y PyTorch. Entrena modelos inteligentes que reconocen imágenes, voces o patrones, usando desde redes neuronales hasta técnicas no supervisadas para que el sistema evolucione con los datos.",
+				image: "../assets/Mono.jpeg", // Cambiado a ruta local
+				question: "¿Qué biblioteca de IA utiliza Aiape?",
+				options: ["TensorFlow", "jQuery", "Bootstrap"],
+				correctAnswer: 0
+			},
+			{
+				name: "🐨 Quantumkoala",
+				type: "Computación Cuántica",
+				description: "Koala que usa qubits para pensar.",
+				extendedDescription: "Quantumkoala es un koala futurista que no piensa en unos y ceros, sino en qubits. Vive en el borde de la realidad computacional, donde las reglas tradicionales ya no aplican. Desarrolla algoritmos para computadoras cuánticas, resolviendo problemas complejos en segundos que tomarían años en computadoras clásicas.",
+				tools: "Quantumkoala vive en el mundo de los qubits, donde todo es posible. Usa Qiskit para programar y prueba algoritmos en IBM Quantum, aprovechando principios como la superposición y el entrelazamiento para resolver problemas que desafían la lógica clásica.",
+				image: "../assets/Koala.jpeg", // Cambiado a ruta local
+				question: "¿Qué framework utiliza Quantumkoala para computación cuántica?",
+				options: ["Qiskit", "Django", "Flask"],
+				correctAnswer: 0
+			}
+		];
+
+		const cardsContainer = document.getElementById('cards');
+		const searchInput = document.getElementById('searchInput');
+		const detailSection = document.getElementById('detail');
+		const detailName = document.getElementById('detailName');
+		const detailType = document.getElementById('detailType');
+		const detailDesc = document.getElementById('detailDesc');
+		const extendedDesc = document.getElementById('extendedDesc');
+		const tools = document.getElementById('tools');
+		const detailImg = document.getElementById('detailImg');
+		const backBtn = document.getElementById('backBtn');
+		const miniGameContainer = document.getElementById('miniGameContainer');
+
+		// Función para manejar imágenes que no se cargan
+		function handleImageError(img, characterName) {
+			console.warn(`No se pudo cargar la imagen para ${characterName}: ${img.src}`);
+			// Puedes establecer una imagen por defecto aquí si lo deseas
+			// img.src = 'images/default.png';
+		}
+
+		function createCard(character) {
+			const card = document.createElement('article');
+			card.className = 'card';
+			const img = document.createElement('img');
+			img.src = character.image;
+			img.alt = `Imagen de ${character.name}`;
+			img.onerror = () => handleImageError(img, character.name);
+			card.appendChild(img);
+			const h3 = document.createElement('h3');
+			h3.textContent = character.name;
+			card.appendChild(h3);
+			const p = document.createElement('p');
+			p.textContent = character.type;
+			card.appendChild(p);
+			card.addEventListener('click', () => showDetail(character));
+			return card;
+		}
+
+		function renderCards(filter = '') {
+			cardsContainer.innerHTML = '';
+			const filtered = characters.filter(char =>
+				char.name.toLowerCase().includes(filter.toLowerCase()) ||
+				char.type.toLowerCase().includes(filter.toLowerCase())
+			);
+			if (filtered.length === 0) {
+				const noRes = document.createElement('p');
+				noRes.textContent = 'No se encontraron mascotas.';
+				noRes.className = 'no-results';
+				cardsContainer.appendChild(noRes);
+			} else {
+				filtered.forEach(character => {
+					cardsContainer.appendChild(createCard(character));
+				});
+			}
+		}
+
+		function showDetail(character) {
+			detailName.textContent = character.name;
+			detailType.textContent = `Tipo: ${character.type}`;
+			detailDesc.textContent = character.description;
+			extendedDesc.textContent = character.extendedDescription;
+			tools.textContent = `Herramientas: ${character.tools}`;
+			detailImg.src = character.image;
+			detailImg.alt = `Imagen de ${character.name}`;
+			detailImg.onerror = () => handleImageError(detailImg, character.name);
+			miniGameContainer.innerHTML = '';
+			detailSection.style.display = 'block';
+			cardsContainer.style.display = 'none';
+			searchInput.style.display = 'none';
+			document.querySelector('h1').style.display = 'none';
+			loadMiniGame(character);
+		}
+
+		backBtn.addEventListener('click', () => {
+			detailSection.style.display = 'none';
+			cardsContainer.style.display = 'grid';
+			searchInput.style.display = 'block';
+			document.querySelector('h1').style.display = 'block';
+			miniGameContainer.innerHTML = '';
+			searchInput.value = '';
+			renderCards();
+		});
+
+		searchInput.addEventListener('input', (e) => {
+			const filterText = e.target.value.toLowerCase();
+			renderCards(filterText);
+		});
+
+		function loadMiniGame(character) {
+			let score = { correct: 0, incorrect: 0 };
+			let timeLeft = 15;
+			let timerInterval;
+			let hasAnswered = false;
+
+			miniGameContainer.innerHTML = `
+        <p><strong>Mini juego:</strong> ¿Puedes adivinar la respuesta correcta sobre <em>${character.name}</em> antes de que se acabe el tiempo?</p>
+        <button id="startGameBtn">Iniciar Juego</button>
+        <div id="gameUI" style="display:none;">
+          <p id="timer">Tiempo restante: 15s</p>
+          <p><strong>${character.question}</strong></p>
+          <div id="optionsContainer"></div>
+          <p id="miniGameOutput"></p>
+        </div>
+        <p id="finalResult" style="font-weight:bold;"></p>
+      `;
+
+			const startBtn = document.getElementById('startGameBtn');
+			const gameUI = document.getElementById('gameUI');
+			const timerEl = document.getElementById('timer');
+			const output = document.getElementById('miniGameOutput');
+			const resultEl = document.getElementById('finalResult');
+
+			startBtn.addEventListener('click', () => {
+				hasAnswered = false;
+				score = { correct: 0, incorrect: 0 };
+				timeLeft = 15;
+				startBtn.style.display = 'none';
+				gameUI.style.display = 'block';
+				resultEl.textContent = '';
+
+				renderQuestion();
+				timerInterval = setInterval(() => {
+					timeLeft--;
+					timerEl.textContent = `Tiempo restante: ${timeLeft}s`;
+
+					if (timeLeft <= 5) {
+						timerEl.classList.add('timer-critical');
+					}
+
+					if (timeLeft <= 0) {
+						clearInterval(timerInterval);
+						endGame();
+					}
+				}, 1000);
+			});
+
+			function renderQuestion() {
+				const optionsContainer = document.getElementById('optionsContainer');
+				optionsContainer.innerHTML = '';
+
+				character.options.forEach((option, index) => {
+					const btn = document.createElement('button');
+					btn.textContent = option;
+					btn.addEventListener('click', () => {
+						if (hasAnswered) return;
+						hasAnswered = true;
+						clearInterval(timerInterval);
+						if (index === character.correctAnswer) {
+							output.textContent = '¡Correcto! 🎉';
+							output.style.color = 'var(--neon-green)';
+							score.correct++;
+						} else {
+							output.textContent = `Incorrecto. La respuesta correcta era: ${character.options[character.correctAnswer]}`;
+							output.style.color = '#ff3864';
+							score.incorrect++;
+						}
+						setTimeout(() => {
+							if (timeLeft > 0) {
+								hasAnswered = false;
+								timeLeft = 15;
+								timerEl.textContent = `Tiempo restante: ${timeLeft}s`;
+								timerEl.classList.remove('timer-critical');
+								renderQuestion();
+								timerInterval = setInterval(() => {
+									timeLeft--;
+									timerEl.textContent = `Tiempo restante: ${timeLeft}s`;
+
+									if (timeLeft <= 5) {
+										timerEl.classList.add('timer-critical');
+									}
+
+									if (timeLeft <= 0) {
+										clearInterval(timerInterval);
+										endGame();
+									}
+								}, 1000);
+							} else {
+								endGame();
+							}
+						}, 2000);
+					});
+					optionsContainer.appendChild(btn);
+				});
+			}
+
+			function endGame() {
+				document.getElementById('optionsContainer').querySelectorAll('button').forEach(btn => {
+					btn.disabled = true;
+				});
+				output.textContent = '';
+				resultEl.innerHTML = `⏰ Tiempo terminado.<br>✅ Correctas: ${score.correct} | ❌ Incorrectas: ${score.incorrect}`;
+				resultEl.style.color = 'var(--neon-pink)';
+
+				const restartBtn = document.createElement('button');
+				restartBtn.textContent = 'Jugar de nuevo';
+				restartBtn.addEventListener('click', () => {
+					loadMiniGame(character);
+				});
+				miniGameContainer.appendChild(restartBtn);
+			}
+		}
+
+		renderCards();
+	</script>
+</body>
+
+</html>
